@@ -1,0 +1,160 @@
+# Checks each pull request to develop and version-16. Make these checks required in the branch rules,
+# so that a pull request can only merge when they pass.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, version-16]
+    types: [opened, edited, synchronize, reopened]
+  # No push trigger: develop is the head of the release pull request, so a push to develop would run
+  # the same checks a second time. Each change reaches develop through a pull request that ran them.
+  workflow_dispatch:
+
+concurrency:
+  # A title edit checks only the title. It has its own group, so it does not cancel running tests.
+  group: ci-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'edited' && 'title' || 'code' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linters:
+    name: Linters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # The hooks and their versions are in .pre-commit-config.yaml: ruff, ruff format, JSON, YAML and more.
+      - name: Run the pre-commit hooks
+        uses: pre-commit/action@v3.0.1
+
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Get the Frappe rules
+        run: git clone --depth 1 https://github.com/frappe/semgrep-rules.git ../frappe-semgrep-rules
+
+      - name: Install semgrep
+        run: pip install semgrep
+
+      - name: Run semgrep
+        run: semgrep scan --metrics=off --error --config ../frappe-semgrep-rules/rules --config r/python.lang.correctness
+
+  pr-title:
+    name: Pull request title
+    if: github.event_name == 'pull_request' && github.head_ref != 'develop'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      # The release reads these prefixes: fix: gives a patch version and feat: gives a minor version.
+      # The release pull request from develop is not checked. Its title is made from its commits.
+      - uses: amannn/action-semantic-pull-request@v5.5.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            style
+            test
+            build
+            ci
+            chore
+            revert
+
+  tests:
+    name: Server tests
+    if: github.event.action != 'edited'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      FILEMOOR_TEST_S3: 127.0.0.1:9000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: filemoor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install the system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends redis-server libcups2-dev mariadb-client
+          pip install frappe-bench
+
+      # Moto has its own environment, so that its packages do not mix with the ones of the bench.
+      - name: Start an S3 server
+        run: |
+          python -m venv ~/moto
+          ~/moto/bin/pip install "moto[server]==5.2.7"
+          ~/moto/bin/moto_server -H 127.0.0.1 -p 9000 > ~/moto.log 2>&1 &
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS -o /dev/null http://127.0.0.1:9000/
+
+      - name: Set up the bench
+        run: |
+          bench init --skip-assets --frappe-branch version-16 --python "$(which python)" ~/frappe-bench
+          cd ~/frappe-bench
+          sed -i -e 's/^watch:/# watch:/' -e 's/^schedule:/# schedule:/' -e 's/^socketio:/# socketio:/' Procfile
+          # The tests run the background jobs themselves.
+          sed -i -e 's/^worker/# worker/' Procfile
+          bench get-app --skip-assets "${GITHUB_WORKSPACE}/filemoor"
+          bench setup requirements --dev
+
+      - name: Build the assets
+        run: |
+          cd ~/frappe-bench
+          bench build --app filemoor
+
+      - name: Make the test site
+        run: |
+          cd ~/frappe-bench
+          bench start > ~/bench_start.log 2>&1 &
+          sleep 5
+          bench new-site test_site \
+            --db-root-password root --admin-password admin \
+            --db-host 127.0.0.1 --mariadb-user-host-login-scope='%'
+          bench --site test_site install-app filemoor
+          bench --site test_site set-config allow_tests true
+
+      - name: Run the tests
+        run: |
+          cd ~/frappe-bench
+          bench --site test_site run-tests --app filemoor
+
+      - name: Show the logs
+        if: always()
+        run: |
+          cat ~/bench_start.log || true
+          tail -n 100 ~/moto.log || true
