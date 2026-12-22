@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the app does not work as the user guide says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report a security problem here. See SECURITY.md.
+        Remove access keys, secret keys, signed links and the names of private files from what you paste.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, and what the app did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The provider, the options of the storage that are on, and the steps.
+      placeholder: |
+        1. Set up a storage on Cloudflare R2 for the folder Home.
+        2. Attach a private PDF to a Sales Invoice.
+        3. Open the PDF from the form.
+    validations:
+      required: true
+  - type: textarea
+    id: error-log
+    attributes:
+      label: Error Log or result of the storage check
+      description: The title and the text of the Error Log, or the step of the check that fails.
+      render: text
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: From bench version, or the commit.
+      placeholder: filemoor 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: frappe-version
+    attributes:
+      label: Frappe version
+      placeholder: Frappe 16.66.0
+    validations:
+      required: true
