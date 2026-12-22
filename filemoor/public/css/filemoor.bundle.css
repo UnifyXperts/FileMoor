@@ -1,0 +1,143 @@
+/* The FileMoor pages. Spacing is in steps of 8px. Colors come from the desk, so dark mode works. */
+
+.fm-page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; font-size: 14px; line-height: 22px; }
+.fm-page h2 { margin: 0; font-size: 22px; line-height: 30px; font-weight: 600; }
+.fm-page h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.fm-muted, .fm-note { font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.fm-gap { margin-top: 32px; }
+.fm-loading { display: grid; gap: 16px; }
+
+/* Welcome and done */
+.fm-welcome { max-width: 640px; margin: 40px auto; }
+.fm-welcome > p { margin: 8px 0 0; color: var(--text-muted); }
+.fm-points { list-style: none; margin: 32px 0; padding: 0; display: grid; gap: 20px; }
+.fm-points li { display: flex; gap: 16px; }
+.fm-points svg { flex-shrink: 0; margin: 2px 0 0; }
+.fm-points div { flex: 1; }
+.fm-points strong, .fm-points span { display: block; font-weight: 600; }
+.fm-points span { font-weight: 400; color: var(--text-muted); }
+.fm-start { display: flex; gap: 8px; margin: 24px 0 16px; }
+.fm-done-icon { display: block; margin-bottom: 16px; color: var(--green-600); }
+
+/* Storage list */
+.fm-list { display: grid; gap: 16px; }
+.fm-card { border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg); padding: 20px 24px 12px; }
+.fm-card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.fm-card dl { display: grid; grid-template-columns: 88px 104px minmax(0, 1fr) repeat(auto-fit, 160px); gap: 24px; margin: 20px 0 12px; }
+.fm-card dt { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+.fm-card dd { margin: 0; overflow-wrap: anywhere; }
+.fm-card footer { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -8px; }
+.fm-card footer .es-button:first-child { margin: 0 4px 0 8px; }
+.fm-push { margin-left: auto; }
+.fm-card-checks:not(:empty) { padding: 12px 0 16px; }
+
+/* Wizard */
+.fm-wizard { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 40px; align-items: start; }
+.fm-rail { display: grid; gap: 4px; position: sticky; top: 72px; }
+.fm-rail button { display: flex; align-items: center; gap: 12px; padding: 8px; border: 0; border-radius: 8px;
+	background: none; color: var(--text-muted); text-align: left; }
+.fm-rail button > span { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+	width: 24px; height: 24px; border: 1px solid var(--border-color); border-radius: 50%; font-size: 12px; }
+.fm-rail button:not(:disabled):hover { background: var(--subtle-fg); }
+.fm-rail .current { color: var(--text-color); font-weight: 600; }
+.fm-rail .current > span { border-color: var(--text-color); }
+.fm-rail .done { color: var(--text-color); }
+.fm-rail .done > span { border-color: transparent; background: var(--subtle-fg); }
+.fm-step > header { margin-bottom: 24px; }
+.fm-step > header p { margin: 4px 0 0; color: var(--text-muted); }
+.fm-count { font-size: 13px; color: var(--text-muted); }
+.fm-step > footer { display: flex; gap: 8px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+.fm-step > footer .es-button:last-child { margin-left: auto; }
+.fm-step-checks:not(:empty) { margin-top: 24px; }
+.fm-step-body > .es-alert { margin-bottom: 16px; }
+
+/* The provider's side and this site's side */
+.fm-sides { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; }
+.fm-side-title { margin: 0 0 12px; font-size: 14px; line-height: 22px; font-weight: 600; }
+.fm-side-title.fm-gap { margin-top: 32px; }
+.fm-here { position: sticky; top: 72px; padding: 20px; border-radius: 12px; background: var(--subtle-fg); }
+.fm-here .form-control, .fm-here .control-value { background: var(--card-bg); }
+/* An empty field is not wrong yet. Continue says what is missing. */
+.fm-page .has-error .form-control { border-color: transparent; }
+.fm-guide { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.fm-guide li { position: relative; padding: 0 0 20px 36px; counter-increment: step; }
+.fm-guide li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; text-align: center;
+	border-radius: 6px; background: var(--subtle-fg); font-size: 13px; }
+.fm-link { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; text-decoration: underline; }
+.fm-code { position: relative; margin: 8px 0; }
+.fm-code pre { max-height: 260px; margin: 0; padding: 12px 72px 12px 12px; border: 1px solid var(--border-color);
+	border-radius: 8px; background: var(--card-bg); color: var(--text-color); font-size: 12px; line-height: 18px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; }
+.fm-copy { position: absolute; top: 8px; right: 12px; background: var(--card-bg); }
+.fm-address { padding: 8px 12px; border-radius: 8px; background: var(--card-bg); overflow-wrap: anywhere; }
+
+/* Choices */
+.fm-choices { display: grid; gap: 8px; margin-bottom: 16px; }
+.fm-choices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fm-choice { display: flex; gap: 12px; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 10px;
+	background: var(--card-bg); color: var(--text-color); text-align: left; }
+.fm-choice:not(:disabled):hover { border-color: var(--text-muted); }
+.fm-choice[aria-checked="true"] { border-color: var(--text-color); box-shadow: inset 0 0 0 1px var(--text-color); }
+.fm-choice:disabled { opacity: 0.6; cursor: not-allowed; }
+.fm-choice-icon { flex-shrink: 0; }
+.fm-choice-label { display: block; font-weight: 600; }
+.fm-choice-text { display: block; font-size: 13px; line-height: 20px; color: var(--text-muted); white-space: pre-line; }
+
+/* Automation */
+.fm-options > .fm-option { padding: 16px 0; border-top: 1px solid var(--border-color); }
+.fm-options > .fm-option:first-child { padding-top: 0; border-top: 0; }
+.fm-option .form-group { margin-bottom: 0; }
+.fm-option-fields:not(:empty) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; padding-top: 16px; }
+.fm-option-more { grid-column: 1 / -1; }
+
+/* Moves, backups and unused files */
+.fm-moves:not(:empty) { display: grid; gap: 8px; margin-bottom: 16px; }
+.fm-move { display: grid; grid-template-columns: minmax(0, 1fr) 240px auto; gap: 24px; align-items: center;
+	padding: 12px 24px; border-radius: 12px; background: var(--subtle-fg); }
+.fm-bar { height: 6px; border-radius: 3px; background: var(--border-color); overflow: hidden; }
+.fm-bar span { display: block; height: 100%; border-radius: 3px; background: var(--text-color); }
+.fm-backup { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 12px 0; border-top: 1px solid var(--border-color); }
+.fm-backup:first-child { border-top: 0; }
+.fm-unused { max-height: 360px; overflow-y: auto; }
+
+/* Checks and summary */
+.fm-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fm-checks li { display: flex; gap: 8px; }
+.fm-check-icon { flex-shrink: 0; }
+.fm-checks .ok .fm-check-icon { color: var(--green-600); }
+.fm-checks .fail .fm-check-icon { color: var(--red-600); }
+.fm-checks .skipped { color: var(--text-muted); }
+.fm-check-problem { display: block; color: var(--red-600); }
+.fm-summary { margin: 0; }
+.fm-summary > div { display: grid; grid-template-columns: 200px minmax(0, 1fr) 64px; gap: 16px; padding: 12px 0;
+	border-top: 1px solid var(--border-color); }
+.fm-summary > div:first-child { border-top: 0; }
+.fm-summary dt { font-weight: 400; color: var(--text-muted); }
+.fm-summary dd { margin: 0; overflow-wrap: anywhere; }
+.fm-edit { padding: 0; border: 0; background: none; text-align: right; text-decoration: underline; color: var(--text-color); }
+
+/* Bucket files */
+.fm-toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 16px; }
+.fm-pick { width: 280px; }
+.fm-pick .form-group { margin: 0; }
+.fm-message { padding: 64px 16px; text-align: center; color: var(--text-muted); }
+.fm-table-wrap { overflow-x: auto; }
+.fm-table { width: 100%; }
+.fm-table th { padding: 8px 12px; font-size: 13px; font-weight: 400; color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
+.fm-table td { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--border-color); overflow-wrap: anywhere; }
+.fm-table .fm-number { text-align: right; white-space: nowrap; }
+.fm-more { padding: 16px 0; text-align: center; }
+
+@media (max-width: 900px) {
+	.fm-wizard { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.fm-rail { position: static; display: flex; overflow-x: auto; }
+	.fm-rail button { white-space: nowrap; }
+	.fm-sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.fm-here { position: static; }
+	.fm-card dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+	.fm-choices-grid { grid-template-columns: minmax(0, 1fr); }
+	.fm-option-fields:not(:empty), .fm-backup { grid-template-columns: minmax(0, 1fr); }
+	.fm-move { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+	.fm-bar { order: 3; grid-column: 1 / -1; }
+	.fm-summary > div { grid-template-columns: minmax(0, 1fr) 64px; }
+	.fm-summary dt { grid-column: 1 / -1; }
+}

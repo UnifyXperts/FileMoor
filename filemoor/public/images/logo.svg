@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="FileMoor">
+	<rect width="32" height="32" rx="7.5" fill="#0E7490"/>
+	<path d="M12 18.500V7.500H21 M12 13H19 M8 24.500C10 22.300 12 22.300 14 24.500S18 26.700 20 24.500S23 22.600 24 23.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

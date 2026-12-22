@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-22 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "from_storage",
+  "to_storage",
+  "folder",
+  "file_doctype",
+  "older_than_days",
+  "column_break_status",
+  "status",
+  "total",
+  "moved",
+  "failed",
+  "finished_on",
+  "errors_section",
+  "errors",
+  "last_file",
+  "job"
+ ],
+ "fields": [
+  {
+   "description": "Empty means this server.",
+   "fieldname": "from_storage",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From",
+   "options": "FileMoor Storage",
+   "read_only": 1
+  },
+  {
+   "description": "Empty means this server.",
+   "fieldname": "to_storage",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "To",
+   "options": "FileMoor Storage",
+   "read_only": 1
+  },
+  {
+   "fieldname": "folder",
+   "fieldtype": "Link",
+   "label": "Folder",
+   "options": "File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_doctype",
+   "fieldtype": "Link",
+   "label": "Attached to DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "older_than_days",
+   "fieldtype": "Int",
+   "label": "Older Than (Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Queued",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Queued\nRunning\nStopping\nStopped\nDone\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Files",
+   "read_only": 1
+  },
+  {
+   "fieldname": "moved",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Moved",
+   "read_only": 1
+  },
+  {
+   "fieldname": "failed",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Failed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_on",
+   "fieldtype": "Datetime",
+   "label": "Finished On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "errors_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "errors",
+   "fieldname": "errors",
+   "fieldtype": "Small Text",
+   "label": "Problems",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_file",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Last File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "job",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Job",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-22 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FileMoor",
+ "name": "FileMoor Move",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
