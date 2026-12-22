@@ -1,0 +1,423 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:title",
+ "creation": "2026-12-22 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_tab",
+  "title",
+  "provider",
+  "bucket_name",
+  "region",
+  "endpoint",
+  "secure",
+  "column_break_connection",
+  "enabled",
+  "access_key",
+  "secret_key",
+  "last_check",
+  "last_checked_on",
+  "files_tab",
+  "folders",
+  "ignored_doctypes",
+  "column_break_files",
+  "key_prefix",
+  "delivery_tab",
+  "use_presigned_urls",
+  "presigned_mimetypes",
+  "presigned_url_expiration",
+  "column_break_delivery",
+  "public_base_url",
+  "automation_tab",
+  "health_section",
+  "daily_check",
+  "column_break_health",
+  "alert_emails",
+  "backup_section",
+  "backup_frequency",
+  "backup_files",
+  "column_break_backup",
+  "backups_to_keep",
+  "last_backup",
+  "last_backup_on",
+  "archive_section",
+  "archive_after_days",
+  "column_break_archive",
+  "archive_storage",
+  "direct_section",
+  "direct_uploads",
+  "column_break_direct",
+  "direct_upload_limit",
+  "performance_section",
+  "cache_files_smaller_than",
+  "cache_expiration",
+  "column_break_performance",
+  "stream_chunk_size",
+  "setup_complete"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Amazon S3",
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Provider",
+   "options": "Amazon S3\nCloudflare R2\nMinIO\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bucket_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bucket",
+   "reqd": 1
+  },
+  {
+   "description": "Example: us-east-1. Cloudflare R2 uses auto.",
+   "fieldname": "region",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Region",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.provider !== 'Amazon S3'",
+   "description": "Host and port. Example: minio.example.com:9000",
+   "fieldname": "endpoint",
+   "fieldtype": "Data",
+   "label": "Endpoint",
+   "mandatory_depends_on": "eval:doc.provider !== 'Amazon S3'"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.provider !== 'Amazon S3'",
+   "fieldname": "secure",
+   "fieldtype": "Check",
+   "label": "Use HTTPS"
+  },
+  {
+   "fieldname": "column_break_connection",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "If off, files in this storage still open, but nobody can add, move or delete them.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Enabled"
+  },
+  {
+   "description": "If empty, the server reads AWS_ACCESS_KEY_ID from its environment.",
+   "fieldname": "access_key",
+   "fieldtype": "Data",
+   "label": "Access Key"
+  },
+  {
+   "description": "If empty, the server reads AWS_SECRET_ACCESS_KEY from its environment.",
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret Key",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_check",
+   "fieldtype": "Select",
+   "label": "Last Check",
+   "no_copy": 1,
+   "options": "\nPassed\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_checked_on",
+   "fieldtype": "Datetime",
+   "label": "Last Checked On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "files_tab",
+   "fieldtype": "Tab Break",
+   "label": "Files"
+  },
+  {
+   "description": "New files in these folders go to this storage. Home also takes the files of every folder that has no storage of its own.",
+   "fieldname": "folders",
+   "fieldtype": "Table MultiSelect",
+   "label": "Folders",
+   "no_copy": 1,
+   "options": "FileMoor Folder"
+  },
+  {
+   "description": "Files attached to these DocTypes stay on this server.",
+   "fieldname": "ignored_doctypes",
+   "fieldtype": "Table MultiSelect",
+   "label": "Ignored DocTypes",
+   "options": "FileMoor Ignored DocType"
+  },
+  {
+   "fieldname": "column_break_files",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional folder in the bucket for new files. Example: sites/erpnext",
+   "fieldname": "key_prefix",
+   "fieldtype": "Data",
+   "label": "Bucket Folder"
+  },
+  {
+   "fieldname": "delivery_tab",
+   "fieldtype": "Tab Break",
+   "label": "Delivery"
+  },
+  {
+   "default": "0",
+   "description": "Send the browser to a link that expires. If off, this site sends the file itself.",
+   "fieldname": "use_presigned_urls",
+   "fieldtype": "Check",
+   "label": "Open Files With Temporary Bucket Links"
+  },
+  {
+   "default": "video/\naudio/",
+   "depends_on": "eval:doc.use_presigned_urls",
+   "description": "One MIME type prefix per line. If empty, all files use temporary links.",
+   "fieldname": "presigned_mimetypes",
+   "fieldtype": "Small Text",
+   "label": "Only These File Types"
+  },
+  {
+   "default": "10800",
+   "depends_on": "eval:doc.use_presigned_urls",
+   "description": "At most 604800 seconds (7 days).",
+   "fieldname": "presigned_url_expiration",
+   "fieldtype": "Int",
+   "label": "Link Expires After (Seconds)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_delivery",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "If set, new public files link straight to this address. The bucket or CDN must give out its public folder, and only that folder. If empty, this site sends public files.",
+   "fieldname": "public_base_url",
+   "fieldtype": "Data",
+   "label": "Public Base URL"
+  },
+  {
+   "fieldname": "automation_tab",
+   "fieldtype": "Tab Break",
+   "label": "Automation"
+  },
+  {
+   "fieldname": "health_section",
+   "fieldtype": "Section Break",
+   "label": "Daily Check"
+  },
+  {
+   "default": "0",
+   "description": "Uses a small test file. A failed check alerts every System Manager.",
+   "fieldname": "daily_check",
+   "fieldtype": "Check",
+   "label": "Check This Storage Every Day"
+  },
+  {
+   "fieldname": "column_break_health",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "One address per line. Used for failed checks and failed backups.",
+   "fieldname": "alert_emails",
+   "fieldtype": "Small Text",
+   "label": "Also Email Alerts To"
+  },
+  {
+   "fieldname": "backup_section",
+   "fieldtype": "Section Break",
+   "label": "Site Backups"
+  },
+  {
+   "description": "Leave empty for no backups. A backup holds the database and the site config with its keys, so the bucket must stay private.",
+   "fieldname": "backup_frequency",
+   "fieldtype": "Select",
+   "label": "Back Up This Site",
+   "options": "\nDaily\nWeekly"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.backup_frequency",
+   "fieldname": "backup_files",
+   "fieldtype": "Check",
+   "label": "Include Files on This Server"
+  },
+  {
+   "fieldname": "column_break_backup",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "7",
+   "depends_on": "eval:doc.backup_frequency",
+   "description": "Older backups in the bucket are deleted after each new one.",
+   "fieldname": "backups_to_keep",
+   "fieldtype": "Int",
+   "label": "Backups to Keep",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "last_backup",
+   "fieldtype": "Select",
+   "label": "Last Backup",
+   "no_copy": 1,
+   "options": "\nDone\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_backup_on",
+   "fieldtype": "Datetime",
+   "label": "Last Backup On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "archive_section",
+   "fieldtype": "Section Break",
+   "label": "Archive"
+  },
+  {
+   "default": "0",
+   "description": "Every day, move files older than this to the archive storage. Set 0 to turn this off.",
+   "fieldname": "archive_after_days",
+   "fieldtype": "Int",
+   "label": "Archive Files After (Days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_archive",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.archive_after_days",
+   "description": "For example, a bucket with a cheaper storage class.",
+   "fieldname": "archive_storage",
+   "fieldtype": "Link",
+   "label": "Archive Storage",
+   "mandatory_depends_on": "eval:doc.archive_after_days",
+   "no_copy": 1,
+   "options": "FileMoor Storage"
+  },
+  {
+   "fieldname": "direct_section",
+   "fieldtype": "Section Break",
+   "label": "Large Uploads"
+  },
+  {
+   "default": "0",
+   "description": "Adds Large File to the upload dialog. The bucket needs a CORS rule for this site.",
+   "fieldname": "direct_uploads",
+   "fieldtype": "Check",
+   "label": "Upload Large Files Straight to the Bucket"
+  },
+  {
+   "fieldname": "column_break_direct",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2000",
+   "depends_on": "eval:doc.direct_uploads",
+   "description": "At most 5000 MB.",
+   "fieldname": "direct_upload_limit",
+   "fieldtype": "Int",
+   "label": "Largest File (MB)",
+   "non_negative": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "performance_section",
+   "fieldtype": "Section Break",
+   "label": "Performance"
+  },
+  {
+   "default": "5000000",
+   "description": "Set 0 to turn off the cache.",
+   "fieldname": "cache_files_smaller_than",
+   "fieldtype": "Int",
+   "label": "Cache Public Files Smaller Than (Bytes)",
+   "non_negative": 1
+  },
+  {
+   "default": "86400",
+   "fieldname": "cache_expiration",
+   "fieldtype": "Int",
+   "label": "Cache Expiration (Seconds)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_performance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1048576",
+   "description": "How much of a large file this site reads at a time. At least 8192 bytes.",
+   "fieldname": "stream_chunk_size",
+   "fieldtype": "Int",
+   "label": "Stream Chunk Size (Bytes)",
+   "non_negative": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "setup_complete",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Setup Complete",
+   "no_copy": 1
+  }
+ ],
+ "links": [
+  {
+   "group": "Files",
+   "link_doctype": "File",
+   "link_fieldname": "filemoor_storage"
+  }
+ ],
+ "modified": "2026-12-22 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FileMoor",
+ "name": "FileMoor Storage",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
